@@ -1,7 +1,7 @@
 
 Name:           ps_mem
 Version:        3.6
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        Memory profiling tool
 Group:          Applications/System
 License:        LGPLv2
@@ -47,6 +47,11 @@ install -Dpm644 %{name}.1 %{buildroot}%{_mandir}/man1/%{name}.1
 
 
 %changelog
+* Tue Jun 30 2020 Jan Rybar <jrybar@redhat.com> - 3.6-7
+- gating activated
+- cmdline unwanted blank spaces fixed
+- Resolves: rhbz#1780986
+
 * Fri Feb 09 2018 Fedora Release Engineering <releng@fedoraproject.org> - 3.6-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
 
