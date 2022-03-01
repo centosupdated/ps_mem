@@ -78,6 +78,7 @@ import time
 import errno
 import os
 import sys
+import io
 
 # The following exits cleanly on Ctrl-C or EPIPE
 # while treating other exceptions as before.
@@ -99,6 +100,16 @@ PAGESIZE = os.sysconf("SC_PAGE_SIZE") / 1024 #KiB
 our_pid = os.getpid()
 
 have_pss = 0
+
+class Unbuffered(io.TextIOBase):
+   def __init__(self, stream):
+       super().__init__()
+       self.stream = stream
+   def write(self, data):
+       self.stream.write(data)
+       self.stream.flush()
+   def close(self):
+       self.stream.close()
 
 class Proc:
     def __init__(self):
@@ -245,7 +256,7 @@ def getMemStats(pid):
 
 def getCmdName(pid, split_args):
     cmdline = proc.open(pid, 'cmdline').read().split("\0")
-    if cmdline[-1] == '' and len(cmdline) > 1:
+    while cmdline[-1] == '' and len(cmdline) > 1:
         cmdline = cmdline[:-1]
 
     path = proc.path(pid, 'exe')
@@ -454,6 +465,9 @@ def verify_environment():
             raise
 
 def main():
+    sys.stdout = Unbuffered(sys.stdout)
+    sys.stderr = Unbuffered(sys.stderr)
+
     split_args, pids_to_show, watch, only_total = parse_options()
     verify_environment()
 

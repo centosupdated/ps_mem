@@ -1,7 +1,7 @@
 
 Name:           ps_mem
 Version:        3.6
-Release:        15%{?dist}
+Release:        16%{?dist}
 Summary:        Memory profiling tool
 License:        LGPLv2
 URL:            https://github.com/pixelb/ps_mem
@@ -46,6 +46,12 @@ install -Dpm644 %{name}.1 %{buildroot}%{_mandir}/man1/%{name}.1
 
 
 %changelog
+* Wed Feb 02 2022 Jan Rybar <jrybar@redhat.com> - 3.6-16
+- output is not redirected when ps_mem is killed
+- cmdline unwanted blank spaces fixed
+- Resolves: rhbz#2033997
+- Resolves: rhbz#2049743
+
 * Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com> - 3.6-15
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
