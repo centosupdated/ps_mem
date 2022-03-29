@@ -1,7 +1,7 @@
 
 Name:           ps_mem
 Version:        3.6
-Release:        7%{?dist}
+Release:        9%{?dist}
 Summary:        Memory profiling tool
 Group:          Applications/System
 License:        LGPLv2
@@ -47,6 +47,14 @@ install -Dpm644 %{name}.1 %{buildroot}%{_mandir}/man1/%{name}.1
 
 
 %changelog
+* Fri Nov 05 2021 Jan Rybar <jrybar@redhat.com> - 3.6-9
+- python-3.6 introduced changes in flush() sanitizing: gating fails
+- Resolves: rhbz#1651769
+
+* Thu Nov 04 2021 Jan Rybar <jrybar@redhat.com> - 3.6-8
+- output is not redirected when ps_mem is killed
+- Resolves: rhbz#1651769
+
 * Tue Jun 30 2020 Jan Rybar <jrybar@redhat.com> - 3.6-7
 - gating activated
 - cmdline unwanted blank spaces fixed
